@@ -4,8 +4,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Beat 2 — Complete Feature Tour</title>
+    <title>Beat 2 — Desktop Feature Tour</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <style>
       @font-face {
         font-family: 'Fraunces';
@@ -74,7 +75,7 @@
         box-sizing: border-box;
       }
       body {
-        background: #EDE6D8;
+        background: #F2EBE1;
         overflow: hidden;
         font-family: 'Plus Jakarta Sans', sans-serif;
       }
@@ -82,44 +83,77 @@
         position: relative;
         width: 1920px;
         height: 1080px;
-        background: #EDE6D8;
+        background: #F2EBE1;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
+        perspective: 1000px;
+      }
+      #bg3d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 0;
+        pointer-events: none;
       }
       .scene-content {
+        position: relative;
+        z-index: 10;
         width: 100%;
         height: 100%;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        padding-top: 20px;
+        transform-style: preserve-3d;
       }
-      /* Simulated Desktop Browser */
+      .label-container {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .label-eyebrow {
+        font-size: 16px;
+        font-weight: 600;
+        color: #C97B2E;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 8px;
+      }
+      .label-title {
+        font-family: 'Fraunces', serif;
+        font-size: 42px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
       .browser-window {
         width: 1440px;
         height: 810px;
         background: #F7F2EA;
         border-radius: 12px;
-        box-shadow: 0 30px 60px rgba(28, 15, 10, 0.15);
+        box-shadow: 0 30px 60px rgba(28, 15, 10, 0.18);
+        border: 1px solid rgba(107, 87, 68, 0.15);
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        border: 1px solid rgba(28, 15, 10, 0.08);
       }
-      /* Browser Header/Chrome */
       .browser-chrome {
         height: 50px;
         background: #EDE6D8;
-        border-bottom: 1px solid rgba(28, 15, 10, 0.08);
+        border-bottom: 1px solid rgba(107, 87, 68, 0.15);
         display: flex;
         align-items: center;
         padding: 0 20px;
-        gap: 15px;
+        position: relative;
       }
       .chrome-dots {
         display: flex;
-        gap: 6px;
+        gap: 8px;
+        position: absolute;
+        left: 20px;
       }
       .chrome-dot {
         width: 12px;
@@ -129,204 +163,37 @@
       .dot-red { background: #FF5F56; }
       .dot-yellow { background: #FFBD2E; }
       .dot-green { background: #27C93F; }
-      
       .chrome-address {
-        flex: 1;
-        height: 30px;
         background: #F7F2EA;
+        border: 1px solid rgba(107, 87, 68, 0.1);
         border-radius: 6px;
+        width: 600px;
+        height: 28px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        padding: 0 15px;
+        justify-content: center;
         font-size: 13px;
         color: #6B5744;
-        border: 1px solid rgba(28, 15, 10, 0.05);
+        font-weight: 500;
+        letter-spacing: 0.02em;
       }
-
-      /* Webpage inside browser viewport */
       .browser-viewport {
         flex: 1;
+        width: 100%;
+        height: calc(100% - 50px);
         overflow: hidden;
         position: relative;
-        background: #F7F2EA;
       }
-      
-      .web-page {
-        width: 100%;
+      .web-page-screenshot {
+        width: 1440px;
+        height: 3000px;
+        background-image: url('../capture/assets/full-layout.png');
+        background-size: 1440px 3000px;
+        background-repeat: no-repeat;
         position: absolute;
         top: 0;
         left: 0;
-        display: flex;
-        flex-direction: column;
-      }
-
-      /* Composed Navigation */
-      .web-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 24px 80px;
-        background: #F7F2EA;
-        border-bottom: 1px solid rgba(28, 15, 10, 0.04);
-      }
-      .web-logo {
-        font-family: 'Fraunces', serif;
-        font-size: 24px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .web-nav-links {
-        display: flex;
-        gap: 32px;
-        font-size: 14px;
-        font-weight: 500;
-        color: #6B5744;
-      }
-      .web-cta-btn {
-        background: #C97B2E;
-        color: #FFFFFF;
-        padding: 10px 20px;
-        border-radius: 6px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-
-      /* About Section */
-      .section-about {
-        display: flex;
-        align-items: center;
-        padding: 60px 80px;
-        gap: 60px;
-        background: #F7F2EA;
-      }
-      .about-text {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      .about-title {
-        font-family: 'Fraunces', serif;
-        font-size: 44px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .about-desc {
-        font-size: 16px;
-        line-height: 1.6;
-        color: #6B5744;
-      }
-      .about-img-wrapper {
-        flex: 1;
-        height: 320px;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-      }
-      .about-img-wrapper img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* Menu Section */
-      .section-menu {
-        padding: 60px 80px;
-        background: #EDE6D8;
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-      }
-      .menu-header {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .menu-title {
-        font-family: 'Fraunces', serif;
-        font-size: 40px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .menu-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-      }
-      .menu-card {
-        background: #F7F2EA;
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid rgba(28, 15, 10, 0.05);
-        display: flex;
-        flex-direction: column;
-      }
-      .menu-card-img {
-        height: 200px;
-        overflow: hidden;
-      }
-      .menu-card-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .menu-card-info {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .menu-card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .menu-card-name {
-        font-family: 'Fraunces', serif;
-        font-size: 18px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .menu-card-price {
-        font-weight: 600;
-        color: #C97B2E;
-      }
-      .menu-card-desc {
-        font-size: 14px;
-        color: #6B5744;
-        line-height: 1.4;
-      }
-
-      /* Testimonials Section */
-      .section-testimonials {
-        padding: 80px;
-        background: #F7F2EA;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-      }
-      .quote-icon {
-        font-size: 48px;
-        color: #C97B2E;
-        font-family: 'Fraunces', serif;
-      }
-      .quote-text {
-        font-family: 'Fraunces', serif;
-        font-size: 28px;
-        font-style: italic;
-        color: #1C0F0A;
-        max-width: 800px;
-        line-height: 1.4;
-      }
-      .quote-author {
-        font-weight: 600;
-        font-size: 16px;
-        color: #6B5744;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
       }
     </style>
   </head>
@@ -337,10 +204,15 @@
       data-width="1920"
       data-height="1080"
       data-start="4"
-      data-duration="5"
+      data-duration="9"
       data-root="true"
     >
+      <div id="bg3d"></div>
       <div class="scene-content">
+        <div class="label-container" id="b2-label">
+          <div class="label-eyebrow">Interactive Demo</div>
+          <h2 class="label-title">Complete Layout Tour</h2>
+        </div>
         <div class="browser-window" id="b2-browser">
           <div class="browser-chrome">
             <div class="chrome-dots">
@@ -351,118 +223,147 @@
             <div class="chrome-address">https://roastandco.coffee</div>
           </div>
           <div class="browser-viewport">
-            <div class="web-page" id="b2-webpage">
-              <!-- Composed Navigation -->
-              <nav class="web-nav">
-                <div class="web-logo">Roast & Co.</div>
-                <div class="web-nav-links">
-                  <span>Home</span>
-                  <span>About</span>
-                  <span>Menu</span>
-                  <span>Visit</span>
-                </div>
-                <div class="web-cta-btn">Order Online</div>
-              </nav>
-
-              <!-- About Section -->
-              <section class="section-about">
-                <div class="about-text">
-                  <h2 class="about-title">Crafting Coffee,<br>Building Community</h2>
-                  <p class="about-desc">We roast in small batches on South Congress to highlight the unique qualities of every bean, working directly with ethical producers.</p>
-                </div>
-                <div class="about-img-wrapper">
-                  <img src="../capture/assets/interior-of-roast-co-coffee-shop-with-wa.jpg" alt="Shop Interior" />
-                </div>
-              </section>
-
-              <!-- Menu Section -->
-              <section class="section-menu">
-                <div class="menu-header">
-                  <h2 class="menu-title">What We're Brewing</h2>
-                </div>
-                <div class="menu-grid">
-                  <!-- Item 1 -->
-                  <div class="menu-card">
-                    <div class="menu-card-img">
-                      <img src="../capture/assets/oat-milk-latte.jpg" alt="Oat Milk Latte" />
-                    </div>
-                    <div class="menu-card-info">
-                      <div class="menu-card-header">
-                        <span class="menu-card-name">Oat Milk Latte</span>
-                        <span class="menu-card-price">$5.50</span>
-                      </div>
-                      <p class="menu-card-desc">Smooth double espresso poured over steamed organic oat milk.</p>
-                    </div>
-                  </div>
-                  <!-- Item 2 -->
-                  <div class="menu-card">
-                    <div class="menu-card-img">
-                      <img src="../capture/assets/cardamom-morning-bun.jpg" alt="Cardamom Morning Bun" />
-                    </div>
-                    <div class="menu-card-info">
-                      <div class="menu-card-header">
-                        <span class="menu-card-name">Cardamom Bun</span>
-                        <span class="menu-card-price">$4.75</span>
-                      </div>
-                      <p class="menu-card-desc">Flaky laminated pastry infused with fresh ground cardamom sugar.</p>
-                    </div>
-                  </div>
-                  <!-- Item 3 -->
-                  <div class="menu-card">
-                    <div class="menu-card-img">
-                      <img src="../capture/assets/cold-brew-flight.jpg" alt="Cold Brew Flight" />
-                    </div>
-                    <div class="menu-card-info">
-                      <div class="menu-card-header">
-                        <span class="menu-card-name">Cold Brew Flight</span>
-                        <span class="menu-card-price">$8.00</span>
-                      </div>
-                      <p class="menu-card-desc">Three single-origin cold brews served side-by-side.</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Testimonials -->
-              <section class="section-testimonials">
-                <div class="quote-icon">“</div>
-                <p class="quote-text">The best espresso in South Congress. The atmosphere is warm, welcoming, and the service is always exceptional.</p>
-                <div class="quote-author">Sarah Jenkins — Austin local</div>
-              </section>
-            </div>
+            <div class="web-page-screenshot" id="b2-webpage"></div>
           </div>
         </div>
       </div>
     </div>
 
     <script>
+      // Seeded PRNG for deterministic rendering
+      function createSeededRandom(seed) {
+        return function() {
+          let t = seed += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const random = createSeededRandom(42);
+
+      // Initialize 3D Drifting Background
+      const bgContainer = document.getElementById('bg3d');
+      const bgScene = new THREE.Scene();
+      const bgCamera = new THREE.PerspectiveCamera(50, 1920 / 1080, 0.1, 100);
+      bgCamera.position.set(0, 0, 10);
+
+      const bgRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      bgRenderer.setSize(1920, 1080);
+      bgRenderer.setPixelRatio(window.devicePixelRatio || 1);
+      bgContainer.appendChild(bgRenderer.domElement);
+
+      // Lights for BG
+      const bgAmbient = new THREE.AmbientLight(0xffffff, 0.7);
+      bgScene.add(bgAmbient);
+
+      const bgDir = new THREE.DirectionalLight(0xc97b2e, 0.5);
+      bgDir.position.set(5, 5, 5);
+      bgScene.add(bgDir);
+
+      // Create floating particles/geometries (little icosahedrons)
+      const particleGroup = new THREE.Group();
+      const count = 40;
+      const meshes = [];
+
+      const geo = new THREE.IcosahedronGeometry(0.12, 0);
+      const colors = [0xC97B2E, 0x6B5744, 0xEDE6D8, 0x1C0F0A];
+
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: colors[i % colors.length],
+          roughness: 0.6,
+          metalness: 0.1,
+          transparent: true,
+          opacity: 0.35 + random() * 0.4
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        
+        // Random layout using seeded PRNG
+        mesh.position.set(
+          (random() - 0.5) * 16,
+          (random() - 0.5) * 10 - 2,
+          (random() - 0.5) * 8 - 4
+        );
+        mesh.rotation.set(
+          random() * Math.PI,
+          random() * Math.PI,
+          0
+        );
+        const scale = 0.5 + random() * 1.5;
+        mesh.scale.set(scale, scale, scale);
+        
+        particleGroup.add(mesh);
+        meshes.push({
+          mesh: mesh,
+          rotSpeed: (random() - 0.5) * 0.02,
+          driftSpeed: 0.005 + random() * 0.01
+        });
+      }
+      bgScene.add(particleGroup);
+
+      // Render static frame first
+      bgRenderer.render(bgScene, bgCamera);
+
+      // GSAP Timeline setup driven by onUpdate callback (removes requestAnimationFrame completely)
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          bgRenderer.render(bgScene, bgCamera);
+        }
+      });
 
       // Entrance Animations
-      tl.from("#b2-browser", {
-        y: 200,
+      tl.from("#b2-label", {
+        y: -30,
         opacity: 0,
-        scale: 0.95,
-        duration: 1.0,
-        ease: "power3.out"
+        duration: 0.8,
+        ease: "power2.out"
       }, 0.2);
 
-      // Scroll Webpage Page (Scrolls smoothly through the sections)
-      // Total scroll height is about 650px. Let's translate page upwards by 580px
-      tl.to("#b2-webpage", {
-        y: -580,
-        duration: 3.2,
-        ease: "power1.inOut"
-      }, 1.2);
+      tl.from("#b2-browser", {
+        y: 150,
+        scale: 0.96,
+        opacity: 0,
+        duration: 1.0,
+        ease: "power3.out"
+      }, 0.3);
 
-      // Camera dolly/orbit effect on hold
+      // Scroll Webpage Screenshot (height is 3000px, viewport is 760px, so max scroll is 2240px)
+      // Duration is 7.2s (runs from 1.0s to 8.2s)
+      tl.to("#b2-webpage", {
+        y: -2240,
+        duration: 7.2,
+        ease: "sine.inOut"
+      }, 1.0);
+
+      // Subtle browser tilt/dolly camera effect
       tl.to(".scene-content", {
-        scale: 1.03,
-        rotationY: -0.02,
-        duration: 5.0,
+        rotationY: -4,
+        rotationX: 3,
+        scale: 1.02,
+        duration: 9.0,
         ease: "sine.inOut"
       }, 0);
+
+      // Three.js particles drift driven by GSAP timeline progress
+      tl.to(particleGroup.position, {
+        y: 4.0,
+        duration: 9.0,
+        ease: "none",
+        overwrite: "auto"
+      }, 0);
+
+      // Rotate individual meshes in Three.js driven by timeline
+      meshes.forEach((item) => {
+        tl.to(item.mesh.rotation, {
+          y: item.mesh.rotation.y + Math.PI * 2,
+          x: item.mesh.rotation.x + Math.PI,
+          duration: 9.0,
+          ease: "none",
+          overwrite: "auto"
+        }, 0);
+      });
 
       window.__timelines["beat-2"] = tl;
     </script>

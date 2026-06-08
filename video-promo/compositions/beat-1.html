@@ -4,8 +4,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Beat 1 — The Premium Opener</title>
+    <title>Beat 1 — Starter Pack Intro</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <style>
       @font-face {
         font-family: 'Fraunces';
@@ -131,19 +132,10 @@
         align-items: center;
         justify-content: center;
       }
-      .hero-circle {
-        width: 480px;
-        height: 480px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 12px solid #EDE6D8;
-        box-shadow: 0 20px 40px rgba(28, 15, 10, 0.12);
+      #canvas3d {
+        width: 550px;
+        height: 550px;
         position: relative;
-      }
-      .hero-circle img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
       }
     </style>
   </head>
@@ -159,55 +151,156 @@
     >
       <div class="scene-content">
         <div class="text-col">
-          <div class="eyebrow" id="b1-eyebrow">Roast & Co. Coffee Shop</div>
-          <div class="title" id="b1-title">Every Cup Tells<br>a Story.</div>
-          <div class="description" id="b1-desc">Artisanal specialty coffee roasted in-house, ethically sourced, and crafted with passion.</div>
+          <div class="eyebrow" id="b1-eyebrow">Starter Pack Template</div>
+          <div class="title" id="b1-title">Roast & Co.<br>Coffee Shop</div>
+          <div class="description" id="b1-desc">A premium, fully featured landing page template designed for specialty coffee brands. Custom crafted, highly responsive, and ready to launch.</div>
         </div>
-        <div class="image-col">
-          <div class="hero-circle" id="b1-image-wrapper">
-            <img src="../capture/assets/a-beautifully-crafted-latte-with-intrica.jpg" alt="Artisanal Latte" />
-          </div>
+        <div class="image-col" id="b1-canvas-wrapper">
+          <div id="canvas3d"></div>
         </div>
       </div>
     </div>
 
     <script>
-      window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
+      // Initialize Three.js Scene
+      const container = document.getElementById('canvas3d');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
 
-      // Entrance Animations (Offset starting at 0.2s)
+      const scene = new THREE.Scene();
+
+      // Camera setup
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(0, 1.0, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      // Renderer setup
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(window.devicePixelRatio || 1);
+      container.appendChild(renderer.domElement);
+
+      // Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      dirLight.position.set(5, 10, 7);
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xc97b2e, 0.6);
+      fillLight.position.set(-5, 3, -2);
+      scene.add(fillLight);
+
+      // 3D Stylized Coffee Cup Group
+      const cupGroup = new THREE.Group();
+
+      // 1. Saucer / Plate
+      const plateGeo = new THREE.CylinderGeometry(1.6, 1.1, 0.08, 48);
+      const plateMat = new THREE.MeshStandardMaterial({
+        color: 0xECE4D4,
+        roughness: 0.1,
+        metalness: 0.05
+      });
+      const plate = new THREE.Mesh(plateGeo, plateMat);
+      plate.position.y = -1.0;
+      cupGroup.add(plate);
+
+      // 2. Cup Body
+      const cupGeo = new THREE.CylinderGeometry(1.1, 0.8, 1.7, 48);
+      const cupMat = new THREE.MeshStandardMaterial({
+        color: 0xF7F2EA,
+        roughness: 0.05,
+        metalness: 0.05
+      });
+      const cup = new THREE.Mesh(cupGeo, cupMat);
+      cupGroup.add(cup);
+
+      // 3. Handle
+      const handleGeo = new THREE.TorusGeometry(0.45, 0.1, 16, 64);
+      const handle = new THREE.Mesh(handleGeo, cupMat);
+      handle.position.set(0.9, 0, 0);
+      handle.rotation.y = Math.PI / 2;
+      cupGroup.add(handle);
+
+      // 4. Coffee Liquid
+      const coffeeGeo = new THREE.CylinderGeometry(1.03, 1.03, 0.04, 48);
+      const coffeeMat = new THREE.MeshStandardMaterial({
+        color: 0x1C0F0A,
+        roughness: 0.7,
+        metalness: 0.1
+      });
+      const coffee = new THREE.Mesh(coffeeGeo, coffeeMat);
+      coffee.position.y = 0.8;
+      cupGroup.add(coffee);
+
+      scene.add(cupGroup);
+
+      // Initial render to set scene
+      renderer.render(scene, camera);
+
+      // GSAP Timeline setup driven by onUpdate callback (removes requestAnimationFrame completely)
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          renderer.render(scene, camera);
+        }
+      });
+
+      // GSAP Animations driven by timeline
       tl.from("#b1-eyebrow", {
-        y: 20,
+        y: 25,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.7,
         ease: "power2.out"
       }, 0.2);
 
       tl.from("#b1-title", {
-        y: 40,
+        y: 45,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.9,
         ease: "power3.out"
       }, 0.4);
 
       tl.from("#b1-desc", {
-        y: 30,
+        y: 35,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.8,
         ease: "power2.out"
       }, 0.6);
 
-      tl.from("#b1-image-wrapper", {
-        scale: 0.5,
-        opacity: 0,
-        rotation: -10,
-        duration: 1.0,
-        ease: "back.out(1.5)"
-      }, 0.4);
+      // Entrance animation for the 3D model
+      tl.from(cupGroup.position, {
+        y: -3.5,
+        x: 1.5,
+        duration: 1.6,
+        ease: "back.out(1.1)",
+        overwrite: "auto"
+      }, 0.3);
 
-      // Continuous Camera Dolly-In (0.0s to 4.0s)
-      tl.to(".scene-content", {
-        scale: 1.05,
+      tl.from(cupGroup.scale, {
+        x: 0,
+        y: 0,
+        z: 0,
+        duration: 1.6,
+        ease: "back.out(1.1)",
+        overwrite: "auto"
+      }, 0.3);
+
+      // Continuous 3D rotation
+      tl.to(cupGroup.rotation, {
+        y: Math.PI * 2 + 0.3,
+        x: 0.18,
+        z: -0.12,
+        duration: 4.0,
+        ease: "none",
+        overwrite: "auto"
+      }, 0);
+
+      // Subtle scaling breathe effect
+      tl.to("#b1-canvas-wrapper", {
+        scale: 1.04,
         duration: 4.0,
         ease: "sine.inOut"
       }, 0);

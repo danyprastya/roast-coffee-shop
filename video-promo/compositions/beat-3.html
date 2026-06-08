@@ -4,8 +4,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Beat 3 — Mobile Responsiveness Showcase</title>
+    <title>Beat 3 — Multi-Device Responsiveness</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <style>
       @font-face {
         font-family: 'Fraunces';
@@ -87,239 +88,144 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        perspective: 1000px;
+        perspective: 1200px;
+      }
+      #bg3d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 0;
+        pointer-events: none;
       }
       .scene-content {
+        position: relative;
+        z-index: 10;
         width: 100%;
         height: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
-        position: relative;
+        transform-style: preserve-3d;
       }
-
-      /* Side Info Label */
-      .responsive-badge {
+      .header-container {
         position: absolute;
-        left: 200px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        max-width: 450px;
+        top: 80px;
+        width: 100%;
+        text-align: center;
       }
-      .badge-pill {
-        align-self: flex-start;
-        background: #C97B2E;
-        color: #FFFFFF;
-        padding: 8px 16px;
-        border-radius: 9999px;
-        font-size: 14px;
+      .header-eyebrow {
+        font-size: 16px;
         font-weight: 600;
+        color: #C97B2E;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        box-shadow: 0 4px 12px rgba(201, 123, 46, 0.2);
+        letter-spacing: 0.15em;
+        margin-bottom: 10px;
       }
-      .badge-title {
+      .header-title {
         font-family: 'Fraunces', serif;
-        font-size: 56px;
+        font-size: 48px;
         font-weight: 900;
-        line-height: 1.15;
         color: #1C0F0A;
       }
-      .badge-desc {
-        font-size: 20px;
-        line-height: 1.6;
-        color: #6B5744;
+
+      /* devices wrapper to coordinate their perspective */
+      .devices-showcase {
+        position: absolute;
+        top: 240px;
+        width: 100%;
+        height: 700px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-style: preserve-3d;
       }
 
-      /* Sleek Mobile Phone Mockup */
-      .phone-container {
+      /* 3D Laptop Mockup */
+      .laptop-container {
         position: absolute;
-        right: 280px;
-        width: 390px;
-        height: 800px;
-        background: #1C0F0A; /* Deep espresso device frame */
-        border-radius: 48px;
-        padding: 12px;
-        box-shadow: 0 40px 80px rgba(28, 15, 10, 0.2);
+        left: 300px;
+        width: 880px;
+        height: 560px;
+        background: #1C0F0A;
         border: 4px solid #EDE6D8;
+        border-radius: 20px 20px 0 0;
+        box-shadow: -20px 30px 60px rgba(28, 15, 10, 0.18);
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        transform-style: preserve-3d;
       }
-      /* Screen Viewport */
-      .phone-viewport {
+      .laptop-screen {
         flex: 1;
-        background: #F7F2EA;
-        border-radius: 36px;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
         position: relative;
-        display: flex;
-        flex-direction: column;
+        background: #F7F2EA;
       }
-      /* Dynamic Island/Notch */
-      .phone-notch {
-        position: absolute;
-        top: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 110px;
-        height: 28px;
-        background: #1C0F0A;
-        border-radius: 14px;
-        z-index: 100;
-      }
-      
-      .phone-web-page {
-        width: 100%;
+      .laptop-webpage {
+        width: 872px; /* width minus screen borders */
+        height: 1816px; /* height scaled proportionally */
+        background-image: url('../capture/assets/full-layout.png');
+        background-size: 872px 1816px;
+        background-repeat: no-repeat;
         position: absolute;
         top: 0;
         left: 0;
-        display: flex;
-        flex-direction: column;
+      }
+      .laptop-base {
+        position: absolute;
+        left: 240px;
+        top: 800px; /* just hidden or we mock it flat */
       }
 
-      /* Mobile Nav */
-      .mobile-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 45px 24px 16px;
-        background: #F7F2EA;
-        border-bottom: 1px solid rgba(28, 15, 10, 0.05);
-      }
-      .mobile-logo {
-        font-family: 'Fraunces', serif;
-        font-size: 18px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .mobile-menu-icon {
-        width: 24px;
-        height: 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .mobile-menu-icon span {
-        width: 100%;
-        height: 2px;
+      /* 3D Phone Mockup */
+      .phone-container {
+        position: absolute;
+        right: 300px;
+        width: 260px;
+        height: 530px;
         background: #1C0F0A;
-        border-radius: 2px;
-      }
-
-      /* Mobile Hero */
-      .mobile-hero {
-        padding: 24px;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        background: #F7F2EA;
-      }
-      .mobile-hero-title {
-        font-family: 'Fraunces', serif;
-        font-size: 32px;
-        font-weight: 900;
-        line-height: 1.2;
-        color: #1C0F0A;
-      }
-      .mobile-hero-img {
-        width: 100%;
-        height: 200px;
-        border-radius: 12px;
+        border: 4px solid #EDE6D8;
+        border-radius: 40px;
+        box-shadow: 20px 30px 60px rgba(28, 15, 10, 0.22);
+        padding: 8px;
         overflow: hidden;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-      }
-      .mobile-hero-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* Mobile Menu Section */
-      .mobile-menu {
-        padding: 24px;
-        background: #EDE6D8;
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        transform-style: preserve-3d;
       }
-      .mobile-menu-title {
-        font-family: 'Fraunces', serif;
-        font-size: 26px;
-        font-weight: 900;
-        color: #1C0F0A;
-        text-align: center;
-      }
-      .mobile-menu-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      .mobile-menu-item {
-        background: #F7F2EA;
-        border-radius: 12px;
-        padding: 12px;
-        display: flex;
-        gap: 16px;
-        align-items: center;
-        border: 1px solid rgba(28, 15, 10, 0.04);
-      }
-      .mobile-menu-item-img {
+      .phone-notch {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
         width: 80px;
-        height: 80px;
-        border-radius: 8px;
-        overflow: hidden;
+        height: 18px;
+        background: #1C0F0A;
+        border-radius: 9px;
+        z-index: 100;
       }
-      .mobile-menu-item-img img {
+      .phone-screen {
+        flex: 1;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-      }
-      .mobile-menu-item-info {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .mobile-menu-item-name {
-        font-family: 'Fraunces', serif;
-        font-size: 16px;
-        font-weight: 900;
-        color: #1C0F0A;
-      }
-      .mobile-menu-item-price {
-        font-weight: 600;
-        color: #C97B2E;
-        font-size: 14px;
-      }
-
-      /* Mobile Testimonial */
-      .mobile-testimonial {
-        padding: 32px 24px;
+        overflow: hidden;
+        position: relative;
         background: #F7F2EA;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
+        border-radius: 32px;
       }
-      .mobile-quote {
-        font-family: 'Fraunces', serif;
-        font-size: 18px;
-        font-style: italic;
-        color: #1C0F0A;
-        line-height: 1.4;
-      }
-      .mobile-quote-author {
-        font-size: 12px;
-        font-weight: 600;
-        color: #6B5744;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+      .phone-webpage {
+        width: 244px; /* width minus frame borders */
+        height: 1952px; /* height scaled proportionally from 500x4000 */
+        background-image: url('../capture/assets/full-mobile.png');
+        background-size: 244px 1952px;
+        background-repeat: no-repeat;
+        position: absolute;
+        top: 0;
+        left: 0;
       }
     </style>
   </head>
@@ -329,84 +235,30 @@
       data-composition-id="beat-3"
       data-width="1920"
       data-height="1080"
-      data-start="9"
-      data-duration="5"
+      data-start="13"
+      data-duration="7"
       data-root="true"
     >
+      <div id="bg3d"></div>
       <div class="scene-content">
-        <!-- Responsive Text Column -->
-        <div class="responsive-badge">
-          <div class="badge-pill" id="b3-pill">Mobile Optimised</div>
-          <div class="badge-title" id="b3-title">Fully Responsive<br>Design</div>
-          <div class="badge-desc" id="b3-desc">Perfect layouts tailored for every device size, providing a seamless browsing experience for your customers.</div>
+        <div class="header-container" id="b3-header">
+          <div class="header-eyebrow">Fully Responsive</div>
+          <h1 class="header-title">Designed for Every Device</h1>
         </div>
 
-        <!-- Sleek Phone Mockup -->
-        <div class="phone-container" id="b3-phone">
-          <div class="phone-viewport">
+        <div class="devices-showcase">
+          <!-- Laptop Showcase (Angled slightly to the right) -->
+          <div class="laptop-container" id="b3-laptop">
+            <div class="laptop-screen">
+              <div class="laptop-webpage" id="b3-laptop-scroll"></div>
+            </div>
+          </div>
+
+          <!-- Phone Showcase (Angled slightly to the left, positioned in front) -->
+          <div class="phone-container" id="b3-phone">
             <div class="phone-notch"></div>
-            
-            <div class="phone-web-page" id="b3-mobile-web">
-              <!-- Mobile Nav -->
-              <nav class="mobile-nav">
-                <div class="mobile-logo">Roast & Co.</div>
-                <div class="mobile-menu-icon">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-              </nav>
-
-              <!-- Mobile Hero -->
-              <section class="mobile-hero">
-                <h1 class="mobile-hero-title">Every Cup Tells a Story</h1>
-                <div class="mobile-hero-img">
-                  <img src="../capture/assets/a-beautifully-crafted-latte-with-intrica.jpg" alt="Latte Art" />
-                </div>
-              </section>
-
-              <!-- Mobile Menu -->
-              <section class="mobile-menu">
-                <h2 class="mobile-menu-title">Menu</h2>
-                <div class="mobile-menu-list">
-                  <!-- Item 1 -->
-                  <div class="mobile-menu-item">
-                    <div class="mobile-menu-item-img">
-                      <img src="../capture/assets/cardamom-morning-bun.jpg" alt="Cardamom Bun" />
-                    </div>
-                    <div class="mobile-menu-item-info">
-                      <div class="mobile-menu-item-name">Cardamom Bun</div>
-                      <div class="mobile-menu-item-price">$4.75</div>
-                    </div>
-                  </div>
-                  <!-- Item 2 -->
-                  <div class="mobile-menu-item">
-                    <div class="mobile-menu-item-img">
-                      <img src="../capture/assets/oat-milk-latte.jpg" alt="Oat Latte" />
-                    </div>
-                    <div class="mobile-menu-item-info">
-                      <div class="mobile-menu-item-name">Oat Latte</div>
-                      <div class="mobile-menu-item-price">$5.50</div>
-                    </div>
-                  </div>
-                  <!-- Item 3 -->
-                  <div class="mobile-menu-item">
-                    <div class="mobile-menu-item-img">
-                      <img src="../capture/assets/cortado.jpg" alt="Cortado" />
-                    </div>
-                    <div class="mobile-menu-item-info">
-                      <div class="mobile-menu-item-name">Cortado</div>
-                      <div class="mobile-menu-item-price">$4.25</div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Mobile Testimonial -->
-              <section class="mobile-testimonial">
-                <p class="mobile-quote">“The best coffee shop website in town.”</p>
-                <p class="mobile-quote-author">Austin Foodie</p>
-              </section>
+            <div class="phone-screen">
+              <div class="phone-webpage" id="b3-phone-scroll"></div>
             </div>
           </div>
         </div>
@@ -414,55 +266,161 @@
     </div>
 
     <script>
-      window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
+      // Seeded PRNG for deterministic rendering
+      function createSeededRandom(seed) {
+        return function() {
+          let t = seed += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const random = createSeededRandom(42);
 
-      // Entrance Animations for Info Columns (0.2s offset)
-      tl.from("#b3-pill", {
-        y: 20,
+      // Initialize Three.js Drifting Particle Background
+      const bgContainer = document.getElementById('bg3d');
+      const bgScene = new THREE.Scene();
+      const bgCamera = new THREE.PerspectiveCamera(50, 1920 / 1080, 0.1, 100);
+      bgCamera.position.set(0, 0, 10);
+
+      const bgRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      bgRenderer.setSize(1920, 1080);
+      bgRenderer.setPixelRatio(window.devicePixelRatio || 1);
+      bgContainer.appendChild(bgRenderer.domElement);
+
+      const bgAmbient = new THREE.AmbientLight(0xffffff, 0.75);
+      bgScene.add(bgAmbient);
+
+      const bgDir = new THREE.DirectionalLight(0xc97b2e, 0.55);
+      bgDir.position.set(-5, 5, 5);
+      bgScene.add(bgDir);
+
+      const particleGroup = new THREE.Group();
+      const count = 40;
+      const meshes = [];
+
+      const geo = new THREE.IcosahedronGeometry(0.12, 0);
+      const colors = [0xC97B2E, 0x6B5744, 0xEDE6D8, 0x1C0F0A];
+
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: colors[i % colors.length],
+          roughness: 0.6,
+          metalness: 0.1,
+          transparent: true,
+          opacity: 0.35 + random() * 0.4
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        
+        mesh.position.set(
+          (random() - 0.5) * 16,
+          (random() - 0.5) * 10 - 2,
+          (random() - 0.5) * 8 - 4
+        );
+        mesh.rotation.set(
+          random() * Math.PI,
+          random() * Math.PI,
+          0
+        );
+        const scale = 0.5 + random() * 1.5;
+        mesh.scale.set(scale, scale, scale);
+        
+        particleGroup.add(mesh);
+        meshes.push({
+          mesh: mesh,
+          rotSpeed: (random() - 0.5) * 0.02,
+          driftSpeed: 0.005 + random() * 0.01
+        });
+      }
+      bgScene.add(particleGroup);
+
+      // Render static frame first
+      bgRenderer.render(bgScene, bgCamera);
+
+      // GSAP Timeline setup driven by onUpdate callback (removes requestAnimationFrame completely)
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          bgRenderer.render(bgScene, bgCamera);
+        }
+      });
+
+      // Entrance Animations
+      tl.from("#b3-header", {
+        y: -40,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.8,
         ease: "power2.out"
       }, 0.2);
 
-      tl.from("#b3-title", {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out"
-      }, 0.4);
+      // Laptop Entrance (Left side, slide in + tilt)
+      // Duration is 1.2s, ends at 1.5s
+      tl.fromTo("#b3-laptop", 
+        { x: -200, opacity: 0, rotationY: 0, rotationX: 0 },
+        { x: 0, opacity: 1, rotationY: 16, rotationX: 3, duration: 1.2, ease: "power3.out" },
+        0.3
+      );
 
-      tl.from("#b3-desc", {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power2.out"
-      }, 0.6);
+      // Phone Entrance (Right side, slide in + tilt + overlay in front)
+      // Duration is 1.2s, ends at 1.6s (0.4s start + 1.2s duration)
+      tl.fromTo("#b3-phone", 
+        { x: 200, opacity: 0, rotationY: 0, rotationX: 0 },
+        { x: 0, opacity: 1, rotationY: -16, rotationX: 3, z: 40, duration: 1.2, ease: "power3.out" },
+        0.4
+      );
 
-      // Entrance Animation for Phone Mockup
-      tl.from("#b3-phone", {
-        scale: 0.6,
-        opacity: 0,
-        rotationY: -30,
-        rotationZ: -5,
-        duration: 1.2,
-        ease: "back.out(1.2)"
-      }, 0.3);
-
-      // Mobile Page Scrolling inside phone
-      tl.to("#b3-mobile-web", {
-        y: -420,
-        duration: 3.2,
-        ease: "power1.inOut"
-      }, 1.2);
-
-      // Continuous subtle 3D hover/rotation of the phone (starts at 1.5s to avoid overlap)
-      tl.to("#b3-phone", {
-        rotationY: 10,
-        rotationX: 5,
-        duration: 3.5,
+      // Synchronized scroll of screens (runs from 1.5s to 6.2s)
+      // Laptop: scroll to height - viewport (1816 - 500 = 1316px)
+      tl.to("#b3-laptop-scroll", {
+        y: -1316,
+        duration: 4.7,
         ease: "sine.inOut"
       }, 1.5);
+
+      // Phone: scroll to height - viewport (1952 - 514 = 1438px)
+      tl.to("#b3-phone-scroll", {
+        y: -1438,
+        duration: 4.7,
+        ease: "sine.inOut"
+      }, 1.5);
+
+      // Subtle slow rotation/float effect for devices on hold (Starts at 1.6s to avoid overlapping GSAP tweens)
+      tl.to("#b3-laptop", {
+        rotationY: 20,
+        rotationX: 5,
+        duration: 5.4,
+        ease: "sine.inOut",
+        overwrite: "auto"
+      }, 1.6);
+
+      tl.to("#b3-phone", {
+        rotationY: -20,
+        rotationX: 5,
+        z: 60,
+        duration: 5.4,
+        ease: "sine.inOut",
+        overwrite: "auto"
+      }, 1.6);
+
+      // Background particles drift
+      tl.to(particleGroup.position, {
+        y: 3.5,
+        duration: 7.0,
+        ease: "none",
+        overwrite: "auto"
+      }, 0);
+
+      // Particles rotation
+      meshes.forEach((item) => {
+        tl.to(item.mesh.rotation, {
+          y: item.mesh.rotation.y + Math.PI * 1.5,
+          x: item.mesh.rotation.x + Math.PI,
+          duration: 7.0,
+          ease: "none",
+          overwrite: "auto"
+        }, 0);
+      });
 
       window.__timelines["beat-3"] = tl;
     </script>
