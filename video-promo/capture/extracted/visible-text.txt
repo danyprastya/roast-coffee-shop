@@ -1,0 +1,89 @@
+[a] Roast & Co.
+[a] Visit Us
+[button] Order Online
+[span] Open menu
+[h1] Every Cup Tells a Story
+[p] Specialty coffee, ethically sourced, roasted in-house. Visit us in the heart of South Congress.
+[button] Explore Our Menu
+[button] Find Us
+[div] Est. 2015
+[div] 12 Single-Origin Beans
+[div] 2 Austin Locations
+[span] ★ 4.9 on Google
+[h2] More Than Coffee. A Community.
+[p] When Marcus Delgado left his corporate finance career in 2015, his friends thought he'd lost his mind. But Marcus had spent years traveling through Colombia, Ethiopia, and Guatemala — not for spreadsheets, but for coffee farms. He saw how every bean carried the fingerprint of its terroir, its farmer, its roast. He wanted Austin to taste that story.
+[p] A decade later, Roast & Co. has become a South Congress institution. We roast every bean in-house at our Congress Ave flagship, sourcing directly from smallholder farms we've visited personally. Our baristas train for over 200 hours before they pull their first shot. It's obsessive, sure — but you can taste the difference in every cup.
+[p] 2015
+[p] Est.
+[p] Single-Origin Beans
+[p] Austin Locations
+[div] Certified B-Corp Sourcing
+[h2] What We're Brewing
+[div] Espresso
+[h3] Cortado
+[span] $5.00
+[p] Equal parts espresso and velvety steamed milk. Bold, balanced, and meant to be savored slowly.
+[div] Pour Over
+[h3] Single-Origin Pour Over
+[span] $6.50
+[p] Rotating seasonal beans, hand-poured to order. Currently featuring a washed Ethiopian Yirgacheffe with notes of bergamot and stone fruit.
+[div] Espresso
+[h3] Oat Milk Latte
+[span] $6.00
+[p] Our house espresso blend pulled long, topped with Oatly barista-edition foam. Creamy, nutty, and completely plant-based.
+[div] Tea
+[h3] Matcha Ceremonial
+[span] $7.00
+[p] Premium grade Uji matcha whisked with your choice of milk. Earthy, vibrant, and naturally energizing without the crash.
+[div] Espresso
+[h3] Cold Brew Flight
+[span] $7.50
+[p] Three 4oz tasters of our rotating cold brew lineup — classic, nitro, and seasonal infusion. A guided tour of cold coffee.
+[div] Pastry
+[h3] Cardamom Morning Bun
+[span] $4.50
+[p] Buttery, flaky pastry laced with freshly ground cardamom and finished with a citrus glaze. Baked fresh every morning.
+[button] View Full Menu
+[h2] Why Roast & Co.
+[h3] Ethically Sourced Beans
+[p] We buy direct from smallholder farms in Colombia, Ethiopia, Guatemala, and Kenya. Every purchase funds fair wages and sustainable farming practices — because great coffee starts with great relationships.
+[h3] In-House Roasting
+[p] Our Probat roaster lives right in our Congress Ave shop. We roast in small batches three times a week, so your beans are never more than days from the drum. Freshness you can actually taste.
+[h3] Cozy Workspace
+[p] Fast wifi, plenty of outlets, and a strict no-meeting-audio policy. Whether you're deep in code or finishing a thesis, Roast & Co. is your second office — with better coffee.
+[h3] Seasonal Specials
+[p] Every quarter we launch a limited collection inspired by the season. Think lavender honey lattes in spring, spiced horchata cold brew in fall. Follow us on Instagram so you never miss a drop.
+[h2] What Austin is Saying
+[blockquote] I've been coming here every Saturday morning for three years and the pour over has never once been anything less than perfect. The baristas actually remember my name and my order. It's not a coffee shop — it's my happy place.
+[p] Maya Thornton
+[p] Verified Google Review
+[blockquote] I work remotely and I've turned Roast & Co. into my unofficial office. The wifi is rock solid, the music is never too loud, and the cold brew flight is genuinely the best thing I've discovered in Austin. Highly recommend the nitro.
+[p] Derek Callahan
+[p] Verified Google Review
+[blockquote] Brought my parents here from Mumbai and they were blown away by the cardamom morning bun — said it reminded them of home. Marcus came out to chat with us about sourcing chai spices. That personal touch is everything.
+[p] Priya Nair
+[p] Verified Google Review
+[h2] Come Say Hello
+[p] Address
+[p] 312 South Congress Ave, Austin, TX 78704
+[p] Phone
+[a] (512) 448-2291
+[p] Email
+[a] hello@roastandco.com
+[p] Hours
+[td] Monday – Friday
+[td] 7:00 AM – 8:00 PM
+[td] Saturday – Sunday
+[td] 8:00 AM – 6:00 PM
+[a] Get Directions
+[p] Map Placeholder
+[p] In production, this embeds a Google Maps view
+[h3] Roast & Co.
+[p] Every cup tells a story
+[p] 312 South Congress Ave, Austin, TX 78704
+[h4] Quick Links
+[a] Visit Us
+[p] hello@roastandco.com
+[p] (512) 448-2291
+[p] © 2026 Roast & Co. All rights reserved.
+[p] Built with care in Austin, TX

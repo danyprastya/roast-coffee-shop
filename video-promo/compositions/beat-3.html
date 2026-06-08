@@ -1,0 +1,470 @@
+<!-- hyperframes-registry-item: beat-3 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Beat 3 — Mobile Responsiveness Showcase</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300;
+        src: url('../capture/assets/fonts/fraunces-normal-300.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/fraunces-normal-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 700;
+        src: url('../capture/assets/fonts/fraunces-normal-700.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 900;
+        src: url('../capture/assets/fonts/fraunces-normal-900.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/fraunces-italic-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 300;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-300.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 500;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-500.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 600;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-600.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 700;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-700.woff2') format('woff2');
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #F7F2EA;
+        overflow: hidden;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: #F7F2EA;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        perspective: 1000px;
+      }
+      .scene-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      /* Side Info Label */
+      .responsive-badge {
+        position: absolute;
+        left: 200px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 450px;
+      }
+      .badge-pill {
+        align-self: flex-start;
+        background: #C97B2E;
+        color: #FFFFFF;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        box-shadow: 0 4px 12px rgba(201, 123, 46, 0.2);
+      }
+      .badge-title {
+        font-family: 'Fraunces', serif;
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.15;
+        color: #1C0F0A;
+      }
+      .badge-desc {
+        font-size: 20px;
+        line-height: 1.6;
+        color: #6B5744;
+      }
+
+      /* Sleek Mobile Phone Mockup */
+      .phone-container {
+        position: absolute;
+        right: 280px;
+        width: 390px;
+        height: 800px;
+        background: #1C0F0A; /* Deep espresso device frame */
+        border-radius: 48px;
+        padding: 12px;
+        box-shadow: 0 40px 80px rgba(28, 15, 10, 0.2);
+        border: 4px solid #EDE6D8;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      /* Screen Viewport */
+      .phone-viewport {
+        flex: 1;
+        background: #F7F2EA;
+        border-radius: 36px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      /* Dynamic Island/Notch */
+      .phone-notch {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 28px;
+        background: #1C0F0A;
+        border-radius: 14px;
+        z-index: 100;
+      }
+      
+      .phone-web-page {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Mobile Nav */
+      .mobile-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 45px 24px 16px;
+        background: #F7F2EA;
+        border-bottom: 1px solid rgba(28, 15, 10, 0.05);
+      }
+      .mobile-logo {
+        font-family: 'Fraunces', serif;
+        font-size: 18px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .mobile-menu-icon {
+        width: 24px;
+        height: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .mobile-menu-icon span {
+        width: 100%;
+        height: 2px;
+        background: #1C0F0A;
+        border-radius: 2px;
+      }
+
+      /* Mobile Hero */
+      .mobile-hero {
+        padding: 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: #F7F2EA;
+      }
+      .mobile-hero-title {
+        font-family: 'Fraunces', serif;
+        font-size: 32px;
+        font-weight: 900;
+        line-height: 1.2;
+        color: #1C0F0A;
+      }
+      .mobile-hero-img {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      }
+      .mobile-hero-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Mobile Menu Section */
+      .mobile-menu {
+        padding: 24px;
+        background: #EDE6D8;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .mobile-menu-title {
+        font-family: 'Fraunces', serif;
+        font-size: 26px;
+        font-weight: 900;
+        color: #1C0F0A;
+        text-align: center;
+      }
+      .mobile-menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .mobile-menu-item {
+        background: #F7F2EA;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        border: 1px solid rgba(28, 15, 10, 0.04);
+      }
+      .mobile-menu-item-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .mobile-menu-item-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .mobile-menu-item-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .mobile-menu-item-name {
+        font-family: 'Fraunces', serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .mobile-menu-item-price {
+        font-weight: 600;
+        color: #C97B2E;
+        font-size: 14px;
+      }
+
+      /* Mobile Testimonial */
+      .mobile-testimonial {
+        padding: 32px 24px;
+        background: #F7F2EA;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+      }
+      .mobile-quote {
+        font-family: 'Fraunces', serif;
+        font-size: 18px;
+        font-style: italic;
+        color: #1C0F0A;
+        line-height: 1.4;
+      }
+      .mobile-quote-author {
+        font-size: 12px;
+        font-weight: 600;
+        color: #6B5744;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="beat-3"
+      data-width="1920"
+      data-height="1080"
+      data-start="9"
+      data-duration="5"
+      data-root="true"
+    >
+      <div class="scene-content">
+        <!-- Responsive Text Column -->
+        <div class="responsive-badge">
+          <div class="badge-pill" id="b3-pill">Mobile Optimised</div>
+          <div class="badge-title" id="b3-title">Fully Responsive<br>Design</div>
+          <div class="badge-desc" id="b3-desc">Perfect layouts tailored for every device size, providing a seamless browsing experience for your customers.</div>
+        </div>
+
+        <!-- Sleek Phone Mockup -->
+        <div class="phone-container" id="b3-phone">
+          <div class="phone-viewport">
+            <div class="phone-notch"></div>
+            
+            <div class="phone-web-page" id="b3-mobile-web">
+              <!-- Mobile Nav -->
+              <nav class="mobile-nav">
+                <div class="mobile-logo">Roast & Co.</div>
+                <div class="mobile-menu-icon">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </nav>
+
+              <!-- Mobile Hero -->
+              <section class="mobile-hero">
+                <h1 class="mobile-hero-title">Every Cup Tells a Story</h1>
+                <div class="mobile-hero-img">
+                  <img src="../capture/assets/a-beautifully-crafted-latte-with-intrica.jpg" alt="Latte Art" />
+                </div>
+              </section>
+
+              <!-- Mobile Menu -->
+              <section class="mobile-menu">
+                <h2 class="mobile-menu-title">Menu</h2>
+                <div class="mobile-menu-list">
+                  <!-- Item 1 -->
+                  <div class="mobile-menu-item">
+                    <div class="mobile-menu-item-img">
+                      <img src="../capture/assets/cardamom-morning-bun.jpg" alt="Cardamom Bun" />
+                    </div>
+                    <div class="mobile-menu-item-info">
+                      <div class="mobile-menu-item-name">Cardamom Bun</div>
+                      <div class="mobile-menu-item-price">$4.75</div>
+                    </div>
+                  </div>
+                  <!-- Item 2 -->
+                  <div class="mobile-menu-item">
+                    <div class="mobile-menu-item-img">
+                      <img src="../capture/assets/oat-milk-latte.jpg" alt="Oat Latte" />
+                    </div>
+                    <div class="mobile-menu-item-info">
+                      <div class="mobile-menu-item-name">Oat Latte</div>
+                      <div class="mobile-menu-item-price">$5.50</div>
+                    </div>
+                  </div>
+                  <!-- Item 3 -->
+                  <div class="mobile-menu-item">
+                    <div class="mobile-menu-item-img">
+                      <img src="../capture/assets/cortado.jpg" alt="Cortado" />
+                    </div>
+                    <div class="mobile-menu-item-info">
+                      <div class="mobile-menu-item-name">Cortado</div>
+                      <div class="mobile-menu-item-price">$4.25</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Mobile Testimonial -->
+              <section class="mobile-testimonial">
+                <p class="mobile-quote">“The best coffee shop website in town.”</p>
+                <p class="mobile-quote-author">Austin Foodie</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Entrance Animations for Info Columns (0.2s offset)
+      tl.from("#b3-pill", {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power2.out"
+      }, 0.2);
+
+      tl.from("#b3-title", {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out"
+      }, 0.4);
+
+      tl.from("#b3-desc", {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.out"
+      }, 0.6);
+
+      // Entrance Animation for Phone Mockup
+      tl.from("#b3-phone", {
+        scale: 0.6,
+        opacity: 0,
+        rotationY: -30,
+        rotationZ: -5,
+        duration: 1.2,
+        ease: "back.out(1.2)"
+      }, 0.3);
+
+      // Mobile Page Scrolling inside phone
+      tl.to("#b3-mobile-web", {
+        y: -420,
+        duration: 3.2,
+        ease: "power1.inOut"
+      }, 1.2);
+
+      // Continuous subtle 3D hover/rotation of the phone (starts at 1.5s to avoid overlap)
+      tl.to("#b3-phone", {
+        rotationY: 10,
+        rotationX: 5,
+        duration: 3.5,
+        ease: "sine.inOut"
+      }, 1.5);
+
+      window.__timelines["beat-3"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,470 @@
+<!-- hyperframes-registry-item: beat-2 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Beat 2 — Complete Feature Tour</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300;
+        src: url('../capture/assets/fonts/fraunces-normal-300.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/fraunces-normal-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 700;
+        src: url('../capture/assets/fonts/fraunces-normal-700.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 900;
+        src: url('../capture/assets/fonts/fraunces-normal-900.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/fraunces-italic-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 300;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-300.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 500;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-500.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 600;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-600.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 700;
+        src: url('../capture/assets/fonts/plusjakartasans-normal-700.woff2') format('woff2');
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #EDE6D8;
+        overflow: hidden;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: #EDE6D8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .scene-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Simulated Desktop Browser */
+      .browser-window {
+        width: 1440px;
+        height: 810px;
+        background: #F7F2EA;
+        border-radius: 12px;
+        box-shadow: 0 30px 60px rgba(28, 15, 10, 0.15);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(28, 15, 10, 0.08);
+      }
+      /* Browser Header/Chrome */
+      .browser-chrome {
+        height: 50px;
+        background: #EDE6D8;
+        border-bottom: 1px solid rgba(28, 15, 10, 0.08);
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 15px;
+      }
+      .chrome-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .chrome-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .dot-red { background: #FF5F56; }
+      .dot-yellow { background: #FFBD2E; }
+      .dot-green { background: #27C93F; }
+      
+      .chrome-address {
+        flex: 1;
+        height: 30px;
+        background: #F7F2EA;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        font-size: 13px;
+        color: #6B5744;
+        border: 1px solid rgba(28, 15, 10, 0.05);
+      }
+
+      /* Webpage inside browser viewport */
+      .browser-viewport {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+        background: #F7F2EA;
+      }
+      
+      .web-page {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Composed Navigation */
+      .web-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 80px;
+        background: #F7F2EA;
+        border-bottom: 1px solid rgba(28, 15, 10, 0.04);
+      }
+      .web-logo {
+        font-family: 'Fraunces', serif;
+        font-size: 24px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .web-nav-links {
+        display: flex;
+        gap: 32px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #6B5744;
+      }
+      .web-cta-btn {
+        background: #C97B2E;
+        color: #FFFFFF;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* About Section */
+      .section-about {
+        display: flex;
+        align-items: center;
+        padding: 60px 80px;
+        gap: 60px;
+        background: #F7F2EA;
+      }
+      .about-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .about-title {
+        font-family: 'Fraunces', serif;
+        font-size: 44px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .about-desc {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #6B5744;
+      }
+      .about-img-wrapper {
+        flex: 1;
+        height: 320px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      }
+      .about-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Menu Section */
+      .section-menu {
+        padding: 60px 80px;
+        background: #EDE6D8;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .menu-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .menu-title {
+        font-family: 'Fraunces', serif;
+        font-size: 40px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .menu-card {
+        background: #F7F2EA;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(28, 15, 10, 0.05);
+        display: flex;
+        flex-direction: column;
+      }
+      .menu-card-img {
+        height: 200px;
+        overflow: hidden;
+      }
+      .menu-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .menu-card-info {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .menu-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .menu-card-name {
+        font-family: 'Fraunces', serif;
+        font-size: 18px;
+        font-weight: 900;
+        color: #1C0F0A;
+      }
+      .menu-card-price {
+        font-weight: 600;
+        color: #C97B2E;
+      }
+      .menu-card-desc {
+        font-size: 14px;
+        color: #6B5744;
+        line-height: 1.4;
+      }
+
+      /* Testimonials Section */
+      .section-testimonials {
+        padding: 80px;
+        background: #F7F2EA;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .quote-icon {
+        font-size: 48px;
+        color: #C97B2E;
+        font-family: 'Fraunces', serif;
+      }
+      .quote-text {
+        font-family: 'Fraunces', serif;
+        font-size: 28px;
+        font-style: italic;
+        color: #1C0F0A;
+        max-width: 800px;
+        line-height: 1.4;
+      }
+      .quote-author {
+        font-weight: 600;
+        font-size: 16px;
+        color: #6B5744;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="beat-2"
+      data-width="1920"
+      data-height="1080"
+      data-start="4"
+      data-duration="5"
+      data-root="true"
+    >
+      <div class="scene-content">
+        <div class="browser-window" id="b2-browser">
+          <div class="browser-chrome">
+            <div class="chrome-dots">
+              <span class="chrome-dot dot-red"></span>
+              <span class="chrome-dot dot-yellow"></span>
+              <span class="chrome-dot dot-green"></span>
+            </div>
+            <div class="chrome-address">https://roastandco.coffee</div>
+          </div>
+          <div class="browser-viewport">
+            <div class="web-page" id="b2-webpage">
+              <!-- Composed Navigation -->
+              <nav class="web-nav">
+                <div class="web-logo">Roast & Co.</div>
+                <div class="web-nav-links">
+                  <span>Home</span>
+                  <span>About</span>
+                  <span>Menu</span>
+                  <span>Visit</span>
+                </div>
+                <div class="web-cta-btn">Order Online</div>
+              </nav>
+
+              <!-- About Section -->
+              <section class="section-about">
+                <div class="about-text">
+                  <h2 class="about-title">Crafting Coffee,<br>Building Community</h2>
+                  <p class="about-desc">We roast in small batches on South Congress to highlight the unique qualities of every bean, working directly with ethical producers.</p>
+                </div>
+                <div class="about-img-wrapper">
+                  <img src="../capture/assets/interior-of-roast-co-coffee-shop-with-wa.jpg" alt="Shop Interior" />
+                </div>
+              </section>
+
+              <!-- Menu Section -->
+              <section class="section-menu">
+                <div class="menu-header">
+                  <h2 class="menu-title">What We're Brewing</h2>
+                </div>
+                <div class="menu-grid">
+                  <!-- Item 1 -->
+                  <div class="menu-card">
+                    <div class="menu-card-img">
+                      <img src="../capture/assets/oat-milk-latte.jpg" alt="Oat Milk Latte" />
+                    </div>
+                    <div class="menu-card-info">
+                      <div class="menu-card-header">
+                        <span class="menu-card-name">Oat Milk Latte</span>
+                        <span class="menu-card-price">$5.50</span>
+                      </div>
+                      <p class="menu-card-desc">Smooth double espresso poured over steamed organic oat milk.</p>
+                    </div>
+                  </div>
+                  <!-- Item 2 -->
+                  <div class="menu-card">
+                    <div class="menu-card-img">
+                      <img src="../capture/assets/cardamom-morning-bun.jpg" alt="Cardamom Morning Bun" />
+                    </div>
+                    <div class="menu-card-info">
+                      <div class="menu-card-header">
+                        <span class="menu-card-name">Cardamom Bun</span>
+                        <span class="menu-card-price">$4.75</span>
+                      </div>
+                      <p class="menu-card-desc">Flaky laminated pastry infused with fresh ground cardamom sugar.</p>
+                    </div>
+                  </div>
+                  <!-- Item 3 -->
+                  <div class="menu-card">
+                    <div class="menu-card-img">
+                      <img src="../capture/assets/cold-brew-flight.jpg" alt="Cold Brew Flight" />
+                    </div>
+                    <div class="menu-card-info">
+                      <div class="menu-card-header">
+                        <span class="menu-card-name">Cold Brew Flight</span>
+                        <span class="menu-card-price">$8.00</span>
+                      </div>
+                      <p class="menu-card-desc">Three single-origin cold brews served side-by-side.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Testimonials -->
+              <section class="section-testimonials">
+                <div class="quote-icon">“</div>
+                <p class="quote-text">The best espresso in South Congress. The atmosphere is warm, welcoming, and the service is always exceptional.</p>
+                <div class="quote-author">Sarah Jenkins — Austin local</div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Entrance Animations
+      tl.from("#b2-browser", {
+        y: 200,
+        opacity: 0,
+        scale: 0.95,
+        duration: 1.0,
+        ease: "power3.out"
+      }, 0.2);
+
+      // Scroll Webpage Page (Scrolls smoothly through the sections)
+      // Total scroll height is about 650px. Let's translate page upwards by 580px
+      tl.to("#b2-webpage", {
+        y: -580,
+        duration: 3.2,
+        ease: "power1.inOut"
+      }, 1.2);
+
+      // Camera dolly/orbit effect on hold
+      tl.to(".scene-content", {
+        scale: 1.03,
+        rotationY: -0.02,
+        duration: 5.0,
+        ease: "sine.inOut"
+      }, 0);
+
+      window.__timelines["beat-2"] = tl;
+    </script>
+  </body>
+</html>

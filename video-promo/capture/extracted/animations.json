@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "webAnimations": 1,
+    "cssDeclarations": 45,
+    "scrollTargets": 9,
+    "cdpAnimations": 994,
+    "canvases": 0
+  },
+  "namedAnimations": [],
+  "scrollTriggeredElements": 9,
+  "representativeAnimations": [
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "div.absolute.bottom-8.left-1/2",
+      "targetRect": {
+        "x": 948,
+        "y": 1025.784912109375,
+        "width": 24,
+        "height": 24,
+        "top": 1025.784912109375,
+        "right": 972,
+        "bottom": 1049.784912109375,
+        "left": 948
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(1.78492px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(1.58177px)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 0.01,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "ease",
+        "direction": "normal"
+      }
+    }
+  ]
+}
